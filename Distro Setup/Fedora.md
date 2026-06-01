@@ -162,7 +162,18 @@ Finally, enable the supergfxd service:
 sudo systemctl enable --now supergfxd.service
 ```
 
-**`rog-control-center` will not launch until the system is rebooted, so make sure you restart your device after enabling the supergfxd service.**
+**On Fedora 44, you must create the asusd directory manually for `asusctl` and `rog-control-center` to function correctly. If this directory is not present, the application will fail to launch.**
+
+Run the following command to create the `asusd` directory:
+
+```bash
+sudo mkdir -p /etc/asusd
+```
+
+**After creating the directory and installing `asusctl`, you must reboot your system for the changes to take effect.**
+
+
+**`rog-control-center` will not launch until the system is rebooted, so make sure you restart your device after creating the `asusd` directory.**
 
 
 <details><summary>Hotkeys:</summary>
