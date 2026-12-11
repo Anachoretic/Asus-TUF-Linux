@@ -227,8 +227,6 @@ An AUR helper is recommended for installing packages from the AUR, as it simplif
 Arch Derivatives usually ship with an AUR helper by default, so make sure to check your distro’s wiki to confirm that it includes one.
 {% endhint %}
 
-Yay works well for most cases, but there are other helpers like Paru and Pikaur. If you’re not sure which to choose, just use Yay.
-
 **Yay (Yet Another Yogurt):**
 ```bash
 sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si
@@ -237,50 +235,18 @@ sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.org/ya
 {% hint style="danger" %}
 The AUR is community-driven. Anyone can upload packages, so there’s always a small risk of malicious code. Always **read the PKGBUILD file** before installing to see exactly what commands will run on your system.
 
-
-While rare, there have been instances of [malware in the AUR](https://lists.archlinux.org/archives/list/aur-general@lists.archlinux.org/thread/7EZTJXLIAQLARQNTMEW2HBWZYE626IFJ/), so use it at your own risk.
+There have been instances of malware in the AUR [1](https://lists.archlinux.org/archives/list/aur-general@lists.archlinux.org/thread/7EZTJXLIAQLARQNTMEW2HBWZYE626IFJ/) [2](https://archlinux.org/news/active-aur-malicious-packages-incident/), so use it at your own risk.
 {% endhint %}
 
 {% endstep %}
 {% step %}
 
 # 5. Asus Software:
-There are currently two ways to get asusctl and supergfxctl. You can either add the [g14 repository](https://arch.asus-linux.org/)
-by following the instructions provided by the [asus-linux team](https://asus-linux.org/guides/arch-guide/), which allows you to install these tools along with other software like a custom kernel, or you can simply use the AUR. I highly recommend following the instructions from the `asus-linux` site, but the choice is yours.
-
-**Since all the repository instructions are already covered by the asus-linux team, I’ll focus on installation via the AUR instead.**
-
-{% hint style="info" %}
-If you decide to use the AUR, you will need to compile everything from source. Compiling asusctl and supergfxctl won’t take long, but if you choose to use the custom G14 kernel from the AUR, it will take a significantly longer time to complete.
-{% endhint %}
-
-Installation:
+`asusctl` and `rog-control-center` are both available in the official Arch repository (Extra). You can install them using pacman.
 
 ```bash
-yay -S asusctl rog-control-center supergfxctl
+sudo pacman -S asusctl rog-control-center
 ```
-
-Enable GPU switching daemon:
-```bash
-sudo systemctl enable supergfxd.service --now
-```
-
-## GUI:
-`rog-control-center` Center is the GUI for asusctl. You can also use asusctl without the GUI if you prefer. The same applies to supergfxctl , it’s a terminal only tool by default, but you can install the GNOME extension or KDE applet to get a graphical interface.
-
-**GNOME:** Install the `supergfxctl-gex` extension.  
-
-**KDE:**
-```bash
-yay -S plasma6-applets-supergfxctl
-```
-Log out and log back in for the applet to appear on the taskbar.
-
-Switch to Hybrid mode:
-```bash
-supergfxctl --mode Hybrid
-```
-
 {% hint style="info" %}
 Changing to/from Hybrid mode requires logout. Ultimate mode requires a reboot.
 {% endhint %}
