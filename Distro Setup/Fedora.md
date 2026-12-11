@@ -26,13 +26,12 @@ icon: fedora
 
 To install asus software on bazzite follow this instead:
 ```bash
+curl -fsSL https://raw.githubusercontent.com/terrapkg/packages/f$(rpm --eval '%{fedora}')/anda/terra/release/terra.repo | pkexec tee /etc/yum.repos.d/terra.repo
+rpm-ostree install terra-release terra-gpg-keys
 
-sudo wget https://copr.fedorainfracloud.org/coprs/lukenukem/asus-linux/repo/fedora-38/lukenukem-asus-linux-fedora-38.repo -O /etc/yum.repos.d/_copr_lukenukem_asus-linux.repo
-
-rpm-ostree install asusctl supergfxctl asusctl-rog-gui
+rpm-ostree install asusctl asusctl-rog-gui
 systemctl reboot
 
-sudo systemctl enable --now supergfxd.service
 ```
 </details>
 
@@ -143,35 +142,24 @@ The drivers are already installed as part of the kernel, no further steps are re
 
 ## 4. Asus Software:
 
-Install asusctl, rog-control-center, and supergfxctl to control various functions such as GPU modes, fan curves, and power limits. These are not available in the main Fedora repository, so you will need to enable an external COPR repository to install them.
+Install asusctl, rog-control-center, and supergfxctl to control various functions such as GPU modes, fan curves, and power limits. These are not available in the main Fedora repository, so you will need to enable an external repository(source) to install them.
 
 First, add the repository:
 
 ```bash
-sudo dnf copr enable lukenukem/asus-linux
-```
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release```
 
 Then install the following packages:
 
 ```bash
-sudo dnf install asusctl supergfxctl rog-control-center
+sudo dnf install asusctl rog-control-center
 ```
 
-Finally, enable the supergfxd service:
-```bash
-sudo systemctl enable --now supergfxd.service
-```
-
-**On Fedora 44, you must create the asusd directory manually for `asusctl` and `rog-control-center` to function correctly. If this directory is not present, the application will fail to launch.**
-
-Run the following command to create the `asusd` directory:
+**In some older versions of asusctl, it fails to create the `/etc/asusd/` directory, which prevents the app from functioning entirely. To fix this, simply create the folder manually by running the following command.**
 
 ```bash
 sudo mkdir -p /etc/asusd
 ```
-
-**After creating the directory and installing `asusctl`, you must reboot your system for the changes to take effect.**
-
 
 **`rog-control-center` will not launch until the system is rebooted, so make sure you restart your device after creating the `asusd` directory.**
 
@@ -328,7 +316,7 @@ Secure Boot is a security feature in UEFI (BIOS) that prevents unsigned software
 If you're dual booting Windows, disabling Secure Boot and switching it on/off every time you switch OS can be annoying. In that case, it's usually better to leave Secure Boot enabled so both operating systems boot normally.
 
 <details><summary>Intel/AMD</summary>
-If you don't have an NVIDIA GPU, you can simply enable Secure Boot in the UEFI(Bios) and Fedora should boot normally.
+If you don't have an NVIDIA GPU, you can simply enable Secure Boot in the UEFI(BIOS) and Fedora should boot normally.
 </details>
 
 <details><summary>Nvidia</summary>
