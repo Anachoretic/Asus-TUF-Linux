@@ -142,7 +142,7 @@ The drivers are already installed as part of the kernel, no further steps are re
 
 ## 4. Asus Software:
 
-Install asusctl, rog-control-center, and supergfxctl to control various functions such as GPU modes, fan curves, and power limits. These are not available in the main Fedora repository, so you will need to enable an external repository(source) to install them.
+Install asusctl and rog-control-center to control various functions such as GPU modes, fan curves, and power limits. These are not available in the main Fedora repository, so you will need to enable an external repository(source) to install them.
 
 First, add the repository:
 
