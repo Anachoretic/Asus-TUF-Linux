@@ -19,4 +19,13 @@ The current iteration of the guide is licensed under CC by SA 4.0. The lisence c
 Almost all the resources and information used to create this guide are freely accessible on the web. Each section for a specific distribution follows the recommended approach according to that distro’s official wiki. Many topics covered here can also be found on the Arch Wiki, especially for material that is not specific to a particular distribution.
 
 All images used in this guide were self-captured in a virtual machine(GNOME Boxes + QEMU/KVM).
+
+Resources Used:
+[Arch Wiki](https://wiki.archlinux.org/title/Main_page)
+[Deban Wiki](https://wiki.debian.org/)
+[OpenSuse Tumbleweed Wiki](https://en.opensuse.org/Portal:Tumbleweed)
+[Fedora Wiki](https://docs.fedoraproject.org/en-US/beginners-guide/)
+[Asus Linux](https://asus-linux.org/)
+[OGC](https://opengamingcollective.org/)
+
 </details>
