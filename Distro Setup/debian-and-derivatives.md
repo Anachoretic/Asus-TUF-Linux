@@ -5,8 +5,7 @@ icon: debian
 
 # Setup (Debian)
 
-Officially, tools like asusctl and supergfxctl aren’t supported on Debian. While this won’t stop you from running Debian on your laptop, you might need to use other software that can partially do the same job.
-
+Officially, asusctl isn't supported on Debian. While this won’t stop you from running Debian on your laptop, you might need to use other software that can partially do the same job.
 The main problem is updates. If you have a newer laptop, there’s a good chance some of your hardware might not be fully supported on Debian, things like your keyboard, trackpad, or GPU might not work properly, or at all, because of older packages and kernels. For that reason, it’s recommended to use a distro that’s updated more frequently, such as Fedora, Tumbleweed, or Arch.
 
 {% stepper %}
@@ -126,7 +125,7 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
 {% step %}
 
 ## 4. Asus Software:
-`asusctl` is not officially supported or distributed for Debian-based distributions, so you have two options: use ghelper-linux, a project that brings G-Helper to Linux, or manually compile and install asusctl. I recommend the former, as it is significantly easier and more straightforward.
+`asusctl` is not officially supported or distributed for Debian-based distributions, so you have two options: use ghelper-linux, a project that brings G-Helper to Linux, or manually compile and install asusctl.
 
 <details><summary>ghelper-Linux</summary>
 
@@ -184,30 +183,9 @@ This software requires **Wayland.** It will not work under X11.
 Icons may appear missing for the first few reboots, this is expected.
 {% endhint %}
 
-### 4.3 Installing `supergfxctl`
-
-1. Clone the repository:
-
-```bash
-git clone https://gitlab.com/asus-linux/supergfxctl.git
-cd supergfxctl
-```
-
-2. Build and install:
-
-```bash
-make && sudo make install
-```
-
-3. Enable and start the service:
-
-```bash
-sudo systemctl enable supergfxd
-sudo systemctl start supergfxd
-```
 </details>
 
-### 4.5. Hotkeys:
+### Hotkeys:
 
 {% hint style="info" %}
 Some hotkey functions are controlled at the BIOS level and cannot be remapped. To check if a hotkey can be remapped, try creating a shortcut. If the input is detected, remapping is possible.
@@ -260,114 +238,5 @@ Assign the key combination you want, then click Apply.
 {% endstep %}
 
 {% step %}
-
-## 5. Backup's:
-<details>
-<summary>System Backup:</summary>
-
-Timeshift is a powerful Linux backup tool that functions similarly to System Restore on Windows or Time Machine on macOS. It protects your system by creating incremental snapshots of your file system at regular intervals. These snapshots allow you to restore your system to a previous state, undoing any system changes or issues.
-
-### Installation:
-```bash
-sudo apt install timeshift
-```
-How to Use Timeshift:
-
-1. Select Snapshot Type: Choose between **RSYNC** and **BTRFS** based on your file system.
-
-{% hint style="info" %} If your system is using the BTRFS file system, it is recommended to use the BTRFS snapshot option for better performance. If not, select RSYNC. {% endhint %}
-  
-2. Choose Snapshot Location: Select the disk or partition where snapshots will be saved.
-
-3. Configure Snapshot Schedule: Enable periodic snapshots if desired and select a snapshot frequency (daily, weekly, or on boot).
-
-4. Create a Snapshot: Click Create to manually create a snapshot at any time.
-
-5. Restore a Snapshot: To undo system changes, select a previous snapshot and click Restore.
-
-### Restoring a Broken System Using Timeshift:
-
-1. Boot from a Linux ISO with Timeshift installed.
-
-2. Select the same snapshot type (BTRFS or RSYNC) as used before.
-
-3. Choose the location where your backup is stored.
-
-4. Select the desired backup from the list shown.
-
-5. Click Restore to revert your system to the previous working state.
-
-{% hint style="warning" %} Timeshift does not back up personal user files such as documents, pictures, or downloads. It focuses exclusively on system files and settings. {% endhint %}
-
-</details>
-
-<details>
-<summary>Personal File Backup:</summary>
-
-Pika Backup is a user-friendly tool designed for personal data backup. It leverages the BorgBackup engine for secure and efficient backups. Note that Pika Backup does **not** support full system restoration.
-
-### Installation
-
-Install Pika Backup via Flatpak:
-
-```bash
-flatpak install flathub org.gnome.World.PikaBackup
-```
-#### Creating a Backup
-
-1. Open Pika Backup
-2. Select Storage Location: Choose a **USB drive or external disk** for storing backups. **Using a USB drive is recommended.**
-3. Enable Encryption: Choose to encrypt your backups if you want added security.
-4. Create the Backup:  Click on **" Backup Now"** to create a backup.
-
-
-### Restoring Files from a Backup
-1. Go to the **Archives Tab** in Pika Backup.
-2. Select the Preferred Backup you want to restore.
-3. Click the **Drop-down Arrow** next to the archive entry.
-4. Choose **"Browse Saved Files"**.
-5. A file browser will open showing the backed-up contents.
-6. Manually Copy the desired files or folders to your main directory or another location.
-
-</details>
-
-{% endstep %}
-
-{% step %}
-
-## 6. Firewall
-
-A firewall is a security system that monitors, filters, and controls incoming and outgoing network traffic according to predefined security rules. While it is not mandatory, it is highly recommended to set up some form of firewall, as it adds an extra layer of security.
-
-UFW (Uncomplicated Firewall) is recommended because it is relatively easy to set up and use. Begin by installing UFW:
-
-```bash
-sudo apt install ufw gufw
-```
-
-{% hint style="info" %}
-GUFW provides a GUI for UFW. It is not required for UFW to function, but if you prefer managing the firewall through a GUI, you may find it useful.
-{% endhint %}
-
-Then enable the UFW service so it launches at startup:
-
-```bash
-sudo systemctl enable ufw --now
-```
-
-To confirm whether UFW is running, run the following command:
-
-```bash
-sudo ufw status verbose
-
-#The ouput should look like this:
-Status: active
-Logging: on (low)
-Default: deny (incoming), allow (outgoing)
-New profiles: skip
-```
-
-For most users, the default profile should be fine, but you may need to enable a port or service. [You can do this by following the UFW documentation.](https://help.ubuntu.com/community/UFW)
-{% endstep %}
 
 {% endstepper %}
