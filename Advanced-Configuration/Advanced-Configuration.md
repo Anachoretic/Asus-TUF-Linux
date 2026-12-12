@@ -42,3 +42,20 @@ The steps to enable Secure Boot vary depending on your distro’s implementation
     *  [CachyOS](https://wiki.cachyos.org/configuration/secure_boot_setup/)
  
     *  [EndeavourOS](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface/Secure_Boot)
+ 
+
+## 4. DNS:
+DNS providers like (LibreDNS)[https://libredns.gr/] allow you to bypass some DNS restrictions, block ads, or provide more privacy. You can change the DNS for a specific network from your desktop environment's network settings or system-wide by following the steps below. For this specific example, LibreDNS is being used.
+
+```bash
+sudo nano /etc/systemd/resolved.conf
+```
+
+Add the following to the file:
+
+```bash
+[Resolve]
+DNS=116.202.176.26#noads.libredns.gr
+FallbackDNS=127.0.0.1 ::1
+DNSOverTLS=yes
+```
