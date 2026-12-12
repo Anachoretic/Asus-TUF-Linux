@@ -12,8 +12,7 @@ Regular maintenance includes updating software, backing up data, cleaning orphan
 {% step %}
 
 ## 1. Updates:
-Updating your system is one of the most important things you can do. Updates include security patches, bug fixes, and improvements. Linux won’t force updates on you, so it’s good practice to check and update at least once a week. Keeping packages up to date protects you from vulnerabilities and helps keep your system stable.
-
+Updating your system is one of the most important things you can do. Updates include security patches, bug fixes, and improvements. Linux won’t force updates on you, so it’s good practice to check and update at least once a week.
 {% endstep %}
 
 {% step %}
