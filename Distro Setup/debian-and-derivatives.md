@@ -236,7 +236,4 @@ Assign the key combination you want, then click Apply.
 
 
 {% endstep %}
-
-{% step %}
-
 {% endstepper %}
