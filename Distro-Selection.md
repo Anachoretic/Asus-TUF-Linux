@@ -40,9 +40,10 @@ This is just a list, not a ranking.
 
 2. Arch
    
-   - [EndeavourOS](https://endeavouros.com/)
+   - [CachyOS:](https://cachyos
    
-   - [CachyOS:](https://cachyos.org/)
+   - [EndeavourOS](https://endeavouros.com/)
+   .org/)
 
 3. [openSUSE Tumbleweed](https://get.opensuse.org/tumbleweed/)
 
@@ -51,7 +52,11 @@ This is just a list, not a ranking.
    - [Ubuntu](https://ubuntu.com/desktop)
    
    - [Linux Mint](https://linuxmint.com/)
+  
+   - [Pop!_OS](https://system76.com/download-pop/)
+     
+**Pop!_OS uses a relatively new desktop environment compared to KDE Plasma and GNOME, so you might encounter some issues or find certain aspects to be less polished.**
 
 {% hint style="warning" %}
-For Debian-based distributions, there isn’t any Armoury Crate alternative readily available. Asusctl and supergfxctl are considered unsupported on Debian-based distros. While they can be installed by compiling them manually, they may not work properly or may not be usable at all. Alternatively, you can install different applications to control different functions, but this can quickly become annoying.
+For Debian-based distributions, there isn’t any Armoury Crate alternative readily available. Asusctl is considered unsupported on Debian-based distros. While they can be installed by compiling them manually, they may not work properly or may not be usable at all. Alternatively, you can install different applications to control different functions.
 {% endhint %}
