@@ -28,7 +28,7 @@ echo "fastfetch" >> ~/.bashrc #For zsh replace bash with zsh.
 Type this command carefully. Using `>` instead of `>>` would overwrite your `.bashrc` file.
 {% endhint %}
 
-![Example](/Images/Miscellaneous/Fastfetch.png)
+![Example using basic Ghostty Config](/Images/Miscellaneous/Fastfetch.png)
 
 You can customize Fastfetch yourself by following the [Fastfetch wiki](https://github.com/fastfetch-cli/fastfetch/wiki/Configuration), or you can use someone else’s configuration.
 
@@ -36,3 +36,7 @@ You can customize Fastfetch yourself by following the [Fastfetch wiki](https://g
 {% hint style="info" %}
 Not every terminal emulator supports displaying images or GIFs. Make sure your terminal supports these features before enabling image or GIF output in Fastfetch.
 {% endhint %} 
+
+# Terminal Emulator:
+Terminal emulators are apss that allow you to type commands and interact with the command line interface. Konsole, Ptyxis, and GNOME Console are the default terminal emulators in many Linux distributions. While these can be customized, you can also install more customizable alternatives such as [Kitty](https://github.com/kovidgoyal/kitty), [Ghostty](https://github.com/ghostty-org/ghostty), and [Alacritty](https://github.com/alacritty/alacritty), depending on your preferences.
+

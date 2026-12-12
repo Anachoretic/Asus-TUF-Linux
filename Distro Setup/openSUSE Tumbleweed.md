@@ -146,21 +146,19 @@ After installing the drivers, simply reboot the system and verify that they’re
 The ASUS-specific software for Tumbleweed is hosted on the COPR repository, so you will need to add the COPR repo to download it. Add the repository using the following command. If you are prompted to accept the GPG key for the repository, accept it.
 
 ```bash
-sudo zypper ar -f https://copr.fedorainfracloud.org/coprs/lukenukem/asus-linux/repo/opensuse-tumbleweed/lukenukem-asus-linux-opensuse-tumbleweed.repo
+sudo zypper install --plus-repo 'https://repos.fyralabs.com/tuatara-$releasever' tuatara-release
+
+
 ```
 
 Then download the following packages:
 ```bash
-sudo zypper in asusctl asusctl-rog-gui supergfxctl switcheroo-control 
+sudo zypper refresh
+sudo zypper install --allow-vendor-change asusctl
 ```
 
-Then enable the services with:
 
-```bash
-systemctl enable switcheroo-control supergfxd --now
-```
-
-### 5.1 Fix Hotkeys (Asus Only)
+### 5.1 Fix Hotkeys:
 
 Some hotkeys are BIOS-level and can’t be remapped.
 
@@ -206,81 +204,27 @@ Assign the key combination you want, then click Apply.
 | asusctl aura effect --next-mode | Toggle Aura Effect.         |
 | asusctl profile next            | Change power profile.       |
 
-
-### 5.2 Groups:
-
-For asusctl and supergfxctl to work properly, you need to be a member of the wheel and video groups. Run the following command to add yourself:
-
-```bash
-sudo usermod -aG wheel,video $USER
-```
-
 {% endstep %}
 
 {% step %}
 
 ## 6. Power Managemnt:
-Tumbleweed includes tuned by default, but it doesn’t work well with asusctl. It’s recommended to use power-profiles-daemon instead, since it works better and supports the existing Fn+F5 power hotkey.
+Tumbleweed includes tuned by default, but it doesn’t work well with asusctl. It’s to let asusctl handle the power profiles instead, since it works better and supports the existing Fn+F5 power hotkey.
 
 ```bash
-sudo zypper rm tuned && sudo zypper in power-profiles-daemon
+sudo zypper rm tuned
 ```
 
-Then enable it with:
+If you already have power-profiles-daemon installed then you can disable it by running the following command:
 ```bash
-sudo systemctl enable power-profiles-daemon --now
-```
-
-{% endstep %}
-
-{% step %}
-
-## 7. Firewall:
-
-A firewall is a security system that monitors, filters, and controls incoming and outgoing network traffic according to predefined security rules. While it isn't mandatory to have a firewall for a workstation, it is highly recommended to set up some form of firewall. Firewalld is the recommended firewall for Tumbleweed.
-
-By default, the firewall should already be installed. If it is not installed, you can install it with the following command:
-
-```bash
-sudo zypper in firewalld
-
-sudo systemctl enable firewalld --now
-```
-
-Then enable it with the following command:
-```bash
-sudo systemctl enable firewalld
-```
-
-If you need to open a port or a service, you can either use the GUI or the terminal for it. The `firewalld` package contains a GUI by default, while the Python package adds applet support for firewalld.
-
-### To open/close a port or service, you can run the following command:
-```bash
-sudo firewall-cmd --zone=public --remove-port=<port>/<optional: protocol>
-```
-
- **For Services:**
-```bash
-sudo firewall-cmd --zone=public --remove-service=<service>
-```
-
-By default, firewalld only saves these changes temporarily until a reboot. If you want to make the changes persistent, use the `--permanent` flag as such:
-
-```bash
-sudo firewall-cmd --permanent --zone=public --remove-service=<service>
-```
-
-Then reload firewalld to integrate changes into the current runtime:
-
-```bash
-sudo firewall-cmd --reload
+sudo systemctl disable --now power-profiles-daemon.service
 ```
 
 {% endstep %}
 
 {% step %}
 
-## 8. Codecs:
+## 7. Codecs:
 Due to licensing restrictions, Tumbleweed does not ship with proprietary codecs. For most use cases, the built-in codecs should be sufficient. If they are not, you can run the following command to install all proprietary codecs.
 
 ```bash
@@ -294,8 +238,8 @@ sudo opi
 {% step %}
 
 
-## 9. Optional Stuff:
-### 9.1 Firefox branding:
+## 8. Optional Stuff:
+### 8.1 Firefox branding:
 By default, Firefox comes customized with openSUSE branding, which can be helpful as it adds many resources to your bookmarks. If you prefer the “default” Firefox without these additions, follow the steps below:
 ```bash
 sudo zypper rm firefox MozillaFirefox-branding-openSUSE
@@ -307,12 +251,16 @@ sudo zypper in firefox MozillaFirefox-branding-upstream
 ```
 
 
-
-### 9.2 Package Kit:
-Sometimes when you try to use `zypper`, you might get a popup saying it is being used by `PackageKit` and asking if you want to quit PackageKit. This popup is harmless, and zypper will usually become available after a short time. However, if it’s annoying, you can remove PackageKit, but note that doing so will disable the ability to download packages from other repositories (excluding Flatpak) using software stores like GNOME Software or Discover.
+### 8.2 Package Kit:
+Sometimes when you try to use `zypper`, you might get a popup saying it is being used by `PackageKit` and asking if you want to quit PackageKit. Zypper will usually become available after a short time. However, if it’s annoying, you can remove PackageKit, but note that doing so will disable the ability to download packages from other repositories (excluding Flatpak) using software stores like GNOME Software or Discover or you can just disable it without removing it.
 
 ```bash
 sudo zypper rm PackageKit
+```
+or
+
+```bash
+sudo systemctl disable --now packagekit && sudo systemctl mask packagekit
 ```
 
 {% endstep %}
